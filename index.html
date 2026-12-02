@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Propuesta · Studio Monterroso Restaurantes</title>
+<meta name="description" content="Propuesta de Monterroso Dev Studio: sistema para restaurantes con carta QR, caja, cocina, antifraude, ganancia por plato y funcionamiento sin luz ni internet.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Propuesta · Studio Monterroso Restaurantes">
+<meta property="og:description" content="Usted cocina. El sistema cuida lo demás.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a0442c'/%3E%3Cpath d='M10 7v8a3 3 0 0 0 3 3v7M13 7v6M16 7v8a3 3 0 0 1-3 3M22 7c-2 1-3 4-3 8h3v10' fill='none' stroke='%23fff6ee' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="css/propuesta.css?v=7">
+</head>
+<body>
+<header class="bar">
+  <span class="progreso" id="progreso" aria-hidden="true"></span>
+  <a class="firma" href="#inicio" title="Vuelve al inicio"><img src="img/firma-m.png" alt="" width="36" height="29"><span><b>Monterroso Dev Studio</b><small>Sistemas a la medida</small></span></a>
+  <nav aria-label="Secciones" id="menu"><a href="#viaje">Recorrido</a><a href="#demo">Pruébelo</a><a href="#hace">Qué hace</a><a href="#roles">Quién lo usa</a><a href="#luz">Sin luz</a><a href="#colores">Colores</a><a href="#inversion">Inversión</a></nav>
+  <a class="btn chico" href="#inversion" title="Baja a la inversión">Tu plan</a>
+</header>
+
+<main>
+<section id="inicio" class="portada">
+  <div class="caja">
+    <div>
+      <p class="eti" data-r>Preparada para <b id="para-nombre">su restaurante</b></p>
+      <h1 id="titulo">Usted cocina.<br> El sistema cuida <em>lo demás.</em></h1>
+      <p class="lead" data-r style="--i:7">Carta con QR, caja y cocina en un solo sistema. Además le avisa del robo hormiga, le dice cuánto le deja cada plato y sigue vendiendo aunque se vaya la luz o el internet.</p>
+      <div class="acc" data-r style="--i:9"><a class="btn" href="demo/" target="_blank" rel="noopener" title="Abre la demo en otra pestaña">Abrir el demo</a><a class="btn suave" href="#viaje" title="Baja al recorrido">Ver cómo funciona</a></div>
+    </div>
+    <div class="mosaico" id="mosaico" aria-hidden="true"></div>
+  </div>
+  <svg class="vapor-h" id="vaporH" viewBox="0 0 1200 200" aria-hidden="true"></svg>
+</section>
+
+<section class="frase" id="frase"><p>Un platillo pasa por seis manos antes de llegar a la mesa. <em>El sistema lo acompaña en todas.</em></p></section>
+
+<section id="viaje" class="viaje" aria-label="Recorrido de un platillo">
+  <div class="escena">
+    <div class="pista">
+      <svg id="ruta" viewBox="0 0 1200 240" aria-hidden="true">
+        <defs><clipPath id="corte"><rect id="corteR" x="0" y="0" width="0" height="240"/></clipPath></defs>
+        <path id="lineaB" class="linea-b"/><path id="lineaA" class="linea-a" clip-path="url(#corte)"/>
+        <g id="nodos"></g>
+        <g id="ficha">
+          <g id="f-caja" class="fig"><path class="papel" d="M-22 -30h44v34h-44z"/><path class="tapa" d="M-22 -30l6-10h32l6 10z"/><circle class="fruta" cx="-9" cy="-35" r="6"/><circle class="fruta2" cx="5" cy="-36" r="6"/><path class="rayas" d="M-14 -18h28M-14 -8h28"/></g>
+          <g id="f-comanda" class="fig"><path class="papel" d="M-18 -42h36v58l-6-5-6 5-6-5-6 5-6-5-6 5z"/><path class="banda" d="M-18 -30h36v8h-36z"/><path class="rayas" d="M-11 -12h22M-11 -2h14"/></g>
+          <g id="f-recibo" class="fig"><path class="papel" d="M-17 -40h34v62l-6-5-5 5-6-5-6 5-5-5-6 5z"/><path class="rayas" d="M-10 -28h20M-10 -18h20M-10 -8h12"/><path class="rayas" d="M-10 6h20"/></g>
+          <g id="f-grafica" class="fig"><path class="papel" d="M-24 -38h48v52h-48z"/><path class="barra1" d="M-15 6v-14h7v14z"/><path class="barra2" d="M-4 6v-24h7v24z"/><path class="barra3" d="M7 6v-34h7v34z"/></g>
+        </g>
+      </svg>
+    </div>
+    <div class="etapas" id="etapas">
+      <article class="etapa"><div class="txt"><span class="paso-n">1 de 6</span><h2>Llega la compra</h2><p>El pollo vino más caro. El sistema lo anota y recalcula el costo de cada receta que lo usa.</p></div>
+        <div class="pant"><header>Compra <span>Pollería La Granja</span></header><div class="fl"><span>Pollo deshebrado</span><b>20 lb</b></div><div class="fl"><span>Antes</span><b>Q 18.00 / lb</b></div><div class="gran"><span>Ahora</span><b data-de="18" data-a="20.16" data-q="1">Q 18.00</b></div><span class="sello">+12 %</span></div></article>
+      <article class="etapa"><div class="txt"><span class="paso-n">2 de 6</span><h2>Entra a la bodega</h2><p>Queda con su costo. Lo que se vende y lo que se bota se descuenta solo, y el faltante sale en quetzales.</p></div>
+        <div class="pant"><header>Inventario <span>Hoy</span></header><div class="fl"><span>Debería haber</span><b>14.0 lb</b></div><div class="fl"><span>Hay</span><b>11.6 lb</b></div><div class="gran"><span>Faltante</span><b data-de="0" data-a="48.38" data-q="1">Q 0.00</b></div></div></article>
+      <article class="etapa"><div class="txt"><span class="paso-n">3 de 6</span><h2>La mesa lo pide</h2><p>Desde el QR, sin esperar al mesero. Si alguien tiene alergia, se marca una vez y viaja con el pedido.</p></div>
+        <div class="pant"><header>Carta QR <span>Mesa 3</span></header><div class="fl n1"><span>3 × Tostada de pollo</span><b>Q 33.00</b></div><div class="fl n2"><span>2 × Rosa de jamaica</span><b>Q 16.00</b></div><div class="lote elegido"><i></i><span>Alergia</span><b>Lácteos</b></div></div></article>
+      <article class="etapa"><div class="txt"><span class="paso-n">4 de 6</span><h2>La cocina lo prepara</h2><p>Aparece en la pantalla de su estación con la alergia en rojo y un semáforo de tiempo. Nada de papelitos.</p></div>
+        <div class="pant"><header>Cocina · Comal <span>4 min</span></header><div class="fl"><span>3 × Tostada de pollo</span><b>Mesa 3</b></div><div class="alerta-p">ALERGIA: LÁCTEOS</div><div class="semaforo"><i class="v"></i><i class="a"></i><i class="r"></i><span>Verde: va a tiempo</span></div></div></article>
+      <article class="etapa"><div class="txt"><span class="paso-n">5 de 6</span><h2>Se cobra en la mesa</h2><p>Por platillo o en partes iguales, con tarjeta, transferencia o efectivo. Nadie anula sin PIN de gerente.</p></div>
+        <div class="pant"><header>Cobro <span>Mesa 3</span></header><div class="fl"><span>Consumo</span><b>Q 49.00</b></div><div class="fl"><span>Propina 10 %</span><b>Q 4.90</b></div><div class="gran"><span>Total</span><b>Q 53.90</b></div><span class="sello">Cobrado</span></div></article>
+      <article class="etapa"><div class="txt"><span class="paso-n">6 de 6</span><h2>El dueño lo ve</h2><p>Sin estar en el local. Cuánto dejó cada plato, quién anuló de más y el resumen de la noche en su WhatsApp.</p></div>
+        <div class="pant"><header>Resumen de la noche <span>22:30</span></header><div class="ck n1"><i></i>Ventas: Q 2,218.00</div><div class="ck n2"><i></i>La tostada de pollo dejó 49 %</div><div class="ck n3"><i></i>Byron anuló 4.5 veces más que el equipo</div><div class="ck n4"><i></i>Mañana compre pollo y tortilla</div></div></article>
+    </div>
+    <p class="ejemplo">Datos de ejemplo</p>
+  </div>
+</section>
+
+<section id="demo" class="seccion hue" style="--h:245">
+  <div class="caja">
+    <header class="cab" data-r><span class="n">01</span><div><p class="eti">Pruébelo</p><h2>Todo el restaurante, <em>al mismo tiempo</em></h2></div></header>
+    <p class="intro" data-r>Esto no es un video. Son tres pantallas del sistema con 120 días de ventas de ejemplo. Simule la hora pico y véalas moverse: llegan pedidos, la cocina los prepara y la caja cobra.</p>
+    <div class="control" data-r><button class="btn" id="simular" title="Manda pedidos de prueba a la demo">Simular hora pico</button><span class="vivo"><i></i><b id="nOps">0</b> operaciones</span></div>
+    <div class="aparatos" id="aparatos">
+      <figure class="mac" data-r data-w="1280" data-h="800"><div class="pant-f"><iframe title="Caja en computadora" data-src="demo/?embed=1#/r/fonda/caja" tabindex="-1"></iframe></div><figcaption>Caja en la computadora</figcaption></figure>
+      <figure class="tab" data-r style="--i:2" data-w="900" data-h="1100"><div class="pant-f"><iframe title="Cocina en tablet" data-src="demo/?embed=1#/r/fonda/cocina" tabindex="-1"></iframe></div><figcaption>Cocina en la tablet</figcaption></figure>
+      <figure class="tel" data-r style="--i:4" data-w="390" data-h="800"><div class="pant-f"><iframe title="Carta en el teléfono" data-src="demo/?embed=1#/r/fonda/cliente/m3" tabindex="-1"></iframe></div><figcaption>Carta QR en el teléfono</figcaption></figure>
+    </div>
+    <div class="restos" data-r>
+      <p>Tres restaurantes de ejemplo, un mismo sistema:</p>
+      <div id="restos"></div>
+    </div>
+  </div>
+</section>
+
+<section id="hoy" class="seccion hue" style="--h:25">
+  <div class="caja dos">
+    <header class="cab" data-r><span class="n">02</span><div><p class="eti">Lo que pasa hoy</p><h2>Se vende bien. La ganancia <em>se va por las rendijas</em></h2><p class="intro" style="font-size:1rem">La Gremial de Restaurantes lo dijo en 2026: más ventas, pero no más utilidad.</p></div></header>
+    <ul class="dolores" id="dolores"></ul>
+  </div>
+</section>
+
+<section id="hace" class="seccion hue" style="--h:155">
+  <div class="caja dos">
+    <header class="cab" data-r><span class="n">03</span><div><p class="eti">Qué hace</p><h2>Ocho cosas que <em>ningún otro</em> le junta</h2><p class="intro" style="font-size:1rem">Revisamos qué ofrecen los sistemas que se usan en Guatemala y en el mundo, y qué les reclaman sus usuarios.</p></div></header>
+    <div class="mods" id="mods" data-r></div>
+  </div>
+</section>
+
+<section id="roles" class="seccion hue" style="--h:300">
+  <div class="caja">
+    <header class="cab" data-r><span class="n">04</span><div><p class="eti">Quién lo usa</p><h2>Ocho puestos, <em>una sola verdad</em></h2></div></header>
+    <p class="intro" data-r>Cada puesto entra con su PIN y ve solo lo suyo. Toque uno para entrar a la demo en su lugar.</p>
+    <div class="rol-g" id="rolG" data-r></div>
+  </div>
+</section>
+
+<section id="comparar" class="seccion hue" style="--h:275">
+  <div class="caja dos">
+    <header class="cab" data-r><span class="n">05</span><div><p class="eti">Frente a lo común</p><h2>Un sistema de caja le cobra. <em>Este le cuida el negocio</em></h2></div></header>
+    <div class="tabla" id="comparar-tabla" data-r></div>
+  </div>
+</section>
+
+<section id="luz" class="seccion hue" style="--h:85">
+  <div class="caja">
+    <header class="cab" data-r><span class="n">06</span><div><p class="eti">Sin luz ni internet</p><h2>Se va la luz. <em>El restaurante sigue</em></h2></div></header>
+    <p class="intro" data-r>Con el kit, la caja cobra, la cocina recibe y cada cobro se guarda en el local hasta que vuelva la conexión. Pruébelo: el corte se ve en la demo de arriba.</p>
+    <div class="luz-g">
+      <div class="kit" id="kit">
+        <div class="kit-p" data-r data-p="ups"><b>UPS</b><span>Mantiene módem, router, servidor e impresora.</span></div>
+        <div class="kit-p" data-r style="--i:1" data-p="server"><b>Servidor del local</b><span>Une caja, cocina y meseros sin internet.</span></div>
+        <div class="kit-p" data-r style="--i:2" data-p="tablet"><b>Tablets y celulares</b><span>Con su batería, siguen tomando pedidos.</span></div>
+        <div class="kit-p" data-r style="--i:3" data-p="datos"><b>Datos de respaldo</b><span>Si vuelve la luz pero no el internet, el celular comparte señal.</span></div>
+      </div>
+      <div class="corte" data-r>
+        <p class="estado" id="luz-estado">Luz e internet: todo normal</p>
+        <div class="seg3" role="group" aria-label="Simular un corte">
+          <button data-corte="ok" title="Todo funciona">Normal</button>
+          <button data-corte="internet" title="Simula que se va el internet en la demo">Sin internet</button>
+          <button data-corte="luz" title="Simula que se va la luz en la demo">Sin luz</button>
+        </div>
+        <p class="nota-p">Al volver a Normal, los cobros guardados en el local suben solos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="recupera" class="seccion hue" style="--h:190">
+  <div class="caja dos">
+    <header class="cab" data-r><span class="n">07</span><div><p class="eti">Lo que recupera</p><h2>Se <em>paga solo</em></h2><p class="intro" style="font-size:1rem">Un ejemplo con números redondos, no una promesa: un restaurante que vende <b class="nw">Q 80,000.00</b> al mes.</p></div></header>
+    <div>
+      <div class="pant recibo" id="recibo" data-r></div>
+      <ul class="puntos" id="supuestos"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="colores" class="seccion hue" style="--h:235">
+  <div class="caja">
+    <header class="cab" data-r><span class="n">08</span><div><p class="eti">Personalización</p><h2>Con <em>la cara</em> de su restaurante</h2></div></header>
+    <div class="colores-g" data-r>
+      <div id="m-ctrl">
+        <p class="intro" style="margin-top:0">Toque un color, una letra o una forma de carta y mire el teléfono. También se ajustan la carta, las estaciones de cocina, los puestos, las reglas y los permisos.</p>
+        <p class="sub">Colores</p><div class="tonos" id="m-paletas"></div>
+        <p class="sub">Letra</p><div class="chips" id="m-letras"></div>
+        <p class="sub">Forma de la carta</p><div class="chips" id="m-carta"></div>
+        <button class="btn suave" id="m-original" title="Vuelve al diseño original del restaurante">Volver al original</button>
+      </div>
+      <figure class="tel muestra" id="muestra" data-w="390" data-h="800"><div class="pant-f"><iframe id="if-medida" title="La carta con los colores elegidos" data-src="demo/?embed=1#/r/fonda/cliente/m1" tabindex="-1"></iframe></div></figure>
+    </div>
+  </div>
+</section>
+
+<section id="inversion" class="seccion hue" style="--h:55">
+  <div class="caja">
+    <header class="cab" data-r><span class="n">09</span><div><p class="eti">Inversión</p><h2>Cuatro formas de <em>tenerlo</em></h2></div></header>
+    <div class="plan" data-r>
+      <div class="plan-sel">
+        <div class="seg" role="group" aria-label="Plan"><i id="pill"></i><button data-plan="esencial" aria-pressed="false">Esencial</button><button data-plan="completo" aria-pressed="true">Completo</button><button data-plan="cadena" aria-pressed="false">Cadena</button><button data-plan="unica" aria-pressed="false">Compra única</button></div>
+        <label class="iva"><input type="checkbox" id="iva"><span></span>Con IVA</label>
+      </div>
+      <div class="plan-num">
+        <div><span id="e1"></span><b id="m1" class="num"></b></div>
+        <div class="mas" aria-hidden="true">+</div>
+        <div><span id="e2"></span><b id="m2" class="num"></b></div>
+      </div>
+      <p class="nota-p" id="pPara"></p>
+      <div class="sucursales" id="sucursales" hidden><label for="suc-n">Sucursales</label><input id="suc-n" type="number" min="2" max="20" value="2"></div>
+      <ul class="incl" id="incl"></ul>
+      <p class="nota-p" id="anio"></p>
+      <a class="btn" id="plan-wa" target="_blank" rel="noopener" title="Abre WhatsApp con el plan escrito">Pedir este plan por WhatsApp</a>
+    </div>
+    <div class="fuera" data-r>
+      <h3>Aparte, si lo necesita</h3>
+      <ul id="extras"></ul>
+      <p class="nota-p">Equipo (tablets, impresora térmica) aparte; también se lo podemos vender. Dominio .com incluido.</p>
+    </div>
+  </div>
+</section>
+
+<section id="pasos" class="seccion hue" style="--h:200">
+  <div class="caja dos">
+    <header class="cab" data-r><span class="n">10</span><div><p class="eti">Cómo seguimos</p><h2>De <em>3 a 5 semanas</em></h2><p class="intro" style="font-size:1rem">Nada avanza sin su aprobación. Un solo contacto: Antonio, por WhatsApp.</p></div></header>
+    <ol class="tiempo" id="tiempo">
+      <li data-r><b>Conocer su cocina</b>Una mañana en el local: cómo se pide, cómo se cobra y dónde se pierde dinero.</li>
+      <li data-r><b>Su marca y su carta</b>Logo, colores, platillos y recetas con cantidades y costos.</li>
+      <li data-r><b>Armado y pruebas</b>Lo dejamos listo con su carta y su equipo, y lo prueba en modo práctica.</li>
+      <li data-r><b>Instalación y capacitación</b>Tablets, impresora, QR en las mesas y el kit sin luz. Capacitamos por puesto.</li>
+      <li data-r><b>Un mes de ajustes sin costo</b>Después, soporte en la mensualidad.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="preguntas" class="seccion hue" style="--h:155">
+  <div class="caja dos">
+    <header class="cab" data-r><span class="n">11</span><div><p class="eti">Preguntas</p><h2>Lo que <em>siempre</em> preguntan</h2></div></header>
+    <div class="mods" id="faq" data-r></div>
+  </div>
+</section>
+
+<section class="cierre">
+  <div class="caja">
+    <h2 data-r>Empecemos.</h2>
+    <p data-r style="--i:1">Antonio Monterroso, Monterroso Dev Studio. Detrás hay una firma de contadores: cuadres, planilla con IGSS y reportes para la SAT son el trabajo de todos los días. Le muestro el sistema con sus platillos y sus números.</p>
+    <ul class="compromisos" id="compromisos" data-r style="--i:2"></ul>
+    <a class="btn" data-r style="--i:3" id="cierre-wa" target="_blank" rel="noopener" title="Abre WhatsApp para agendar la visita">Escribir por WhatsApp · 3764 5139</a>
+  </div>
+</section>
+</main>
+<footer class="pie"><div class="caja">Propuesta del 2 de diciembre de 2026, válida hasta el 31 de diciembre de 2026. Montos en quetzales. La demo usa restaurantes y datos de ejemplo. Cifras de la industria: NRA, Toast, La Hora, Winnow, Leanpath, Resos, Fountain y Prensa Libre.</div></footer>
+
+<script type="module" src="js/propuesta.js?v=7"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+LEEME.md
+PLAN.md
+INVESTIGACION.md
+documento/
+*.pdf
+img/capturas/
+img/fotos/
+.DS_Store
+.claude/
