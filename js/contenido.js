@@ -37,9 +37,9 @@ export const COMPARAR = [
 ];
 
 export const VITRINAS = [
-  ['fonda', 'La Fonda de Chepita', 'Antojitos y comedor · Mixco', 'Mesas y mostrador, pequeño contribuyente.', ['Byron anula 3 veces más que el equipo', 'El guacamol subió: la tostada pierde margen', 'Pedidos de WhatsApp y domicilio', 'Semáforo del tope de pequeño contribuyente'], '#B5452B', '#FFF6E9', '#3B2620', 'Baloo 2'],
-  ['altura', 'Café Altura', 'Cafetería · Antigua Guatemala', 'Mostrador con nombre en el vaso.', ['Tamaño y tipo de leche en cada bebida', 'Alergia a nueces en banda roja', 'El cardamomo de Cobán subió 29 %', 'Lealtad con el teléfono'], '#2F5D50', '#F3EEE6', '#2A1E17', 'Young Serif'],
-  ['ambar', 'Ámbar', 'Restaurante formal · Zona 10', 'Meseros, tiempos y reservas.', ['Entradas, fuertes y postres que marcha el mesero', 'Reservas con anticipo', 'Propina sugerida de 10 % repartida por puntos', 'Carta elegante sin fotos'], '#1F3A2E', '#F7F4EC', '#1B2620', 'Cormorant Garamond'],
+  ['fonda', 'Antojitos La Esquina', 'Antojitos y comedor · Mixco', 'Mesas y mostrador, pequeño contribuyente.', ['Byron anula 3 veces más que el equipo', 'El guacamol subió: la tostada pierde margen', 'Pedidos de WhatsApp y domicilio', 'Semáforo del tope de pequeño contribuyente'], '#B5452B', '#FFF6E9', '#3B2620', 'Baloo 2'],
+  ['altura', 'Café Volcán', 'Cafetería · Antigua Guatemala', 'Mostrador con nombre en el vaso.', ['Tamaño y tipo de leche en cada bebida', 'Alergia a nueces en banda roja', 'El cardamomo de Cobán subió 29 %', 'Lealtad con el teléfono'], '#2F5D50', '#F3EEE6', '#2A1E17', 'Young Serif'],
+  ['ambar', 'Casa Ceiba', 'Restaurante formal · Zona 10', 'Meseros, tiempos y reservas.', ['Entradas, fuertes y postres que marcha el mesero', 'Reservas con anticipo', 'Propina sugerida de 10 % repartida por puntos', 'Carta elegante sin fotos'], '#1F3A2E', '#F7F4EC', '#1B2620', 'Cormorant Garamond'],
 ];
 
 export const PRECIOS = {

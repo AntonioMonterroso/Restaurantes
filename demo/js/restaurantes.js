@@ -27,7 +27,7 @@ export const PALETAS = [
 
 const fonda = {
   id: 'fonda',
-  nombre: 'La Fonda de Chepita',
+  nombre: 'Antojitos La Esquina',
   eslogan: 'Antojitos de casa, como los de la abuela',
   giro: 'Antojitos y comedor',
   ciudad: 'Mixco',
@@ -100,7 +100,7 @@ const fonda = {
 
 const altura = {
   id: 'altura',
-  nombre: 'Café Altura',
+  nombre: 'Café Volcán',
   eslogan: 'Café de altura, tostado aquí mismo',
   giro: 'Cafetería',
   ciudad: 'Antigua Guatemala',
@@ -172,7 +172,7 @@ const altura = {
 
 const ambar = {
   id: 'ambar',
-  nombre: 'Ámbar',
+  nombre: 'Casa Ceiba',
   eslogan: 'Cocina guatemalteca de fuego lento',
   giro: 'Restaurante formal',
   ciudad: 'Zona 10, Guatemala',

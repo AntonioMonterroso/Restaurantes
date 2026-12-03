@@ -52,6 +52,16 @@ window.addEventListener('storage', (ev) => {
   recargarDesdeDisco(ev.key.split(':')[1]);
 });
 
+export function suNombre() {
+  const n = leer(`${PRE}:sunombre`, '');
+  return typeof n === 'string' ? n.trim().slice(0, 40) : '';
+}
+export function ponerSuNombre(n) {
+  const v = String(n || '').trim().slice(0, 40);
+  if (v) escribir(`${PRE}:sunombre`, v); else { try { localStorage.removeItem(`${PRE}:sunombre`); } catch (e) {} }
+  return v;
+}
+
 export function corte() { return leer(`${PRE}:corte`, 'ok'); }
 export function ponerCorte(v) {
   escribir(`${PRE}:corte`, v);
@@ -65,7 +75,7 @@ export function cfg() {
   const paleta = { ...(PALETAS.find((p) => p.id === tema.paleta) || PALETAS[0]), ...(a.colores || {}) };
   return {
     ...b,
-    nombre: a.nombre || b.nombre,
+    nombre: a.nombre || suNombre() || b.nombre,
     eslogan: a.eslogan ?? b.eslogan,
     tema, paleta,
     servicio: { ...b.servicio, ...(a.servicio || {}) },
