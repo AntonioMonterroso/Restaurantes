@@ -514,22 +514,6 @@ html[data-red="luz"] body:not([data-vista="cliente"]) #app { filter: saturate(.7
 @media (max-width: 960px) { [data-panel="1"] .lateral { top: 60px; height: auto; } }
 @media (max-width: 640px) { [data-panel="1"] .lateral { top: 109px; } }
 
-.cli-cab { margin: var(--e3); padding: var(--e5) var(--e4); border-radius: calc(var(--radio) + 6px); background: var(--acento); color: var(--sobre-acento); }
-.cli-cab .logo { background: var(--sobre-acento); color: var(--acento); }
-.cli-cab .logo-anillo { background: transparent; color: var(--sobre-acento); border-color: var(--sobre-acento); box-shadow: none; }
-.cli-cab small { color: inherit; opacity: .82; }
-.cli-mesa, .cli-mesa b { color: inherit; }
-.cli-mesa { opacity: .9; }
-.plato .disco { display: none !important; }
-[data-carta="tarjetas"] .lista-platos { grid-template-columns: 1fr; gap: var(--e2); }
-[data-carta="tarjetas"] .plato { flex-direction: row; padding: var(--e4); padding-right: 64px; box-shadow: var(--sombra); }
-[data-carta="tarjetas"] .plato .mas { top: 50%; bottom: auto; right: 14px; transform: translateY(-50%); width: 36px; height: 36px; }
-[data-carta="tarjetas"] .plato h3 { font-size: 18px; }
-.plato .precio { color: var(--tinta); }
-[data-carta="lista"] .cli-sec > h2 { font-size: 20px; }
-.cli-tabs .chip { background: var(--sup); }
-.cli-sec > h2 { letter-spacing: -0.01em; }
-.cli-tabs .chip { text-decoration: none; color: var(--tinta); }
 @media (max-width: 640px) {
   [data-panel="1"] .barra-sup { padding-top: var(--e2); row-gap: var(--e2); }
   [data-panel="1"] .barra-marca { flex: 1; }

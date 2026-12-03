@@ -5,7 +5,7 @@ const quieto = matchMedia('(prefers-reduced-motion: reduce)');
 const html = document.documentElement;
 const ICONO = { caja: 'recibo', cocina: 'chef', equipo: 'personas', presentar: 'pantalla', portal: 'cubiertos' };
 const DIBUJO = { caja: 'caja', cocina: 'cocina', duenio: 'duenio', equipo: 'mesa' };
-const ITEMS = '.kpi, .mesa, .ticket, .rol, .check, .alerta-caja, .cola-item, .pagina > *, .contenido > *, .kds-cab';
+const ITEMS = '.kpi, .mesa, .ticket, .rol, .check, .alerta-caja, .cola-item, .pagina > *, .contenido > *, .kds-cab, .plato, .cli-cab, .cli-aler, .estado-pedido, .cli-sec-cab, .cli-res > *';
 const ganchos = new Set();
 let reloj = null;
 
@@ -33,6 +33,7 @@ function contar(b) {
     if (k < 1) requestAnimationFrame(paso);
   };
   requestAnimationFrame(paso);
+  setTimeout(() => { if (b.isConnected) b.textContent = t; }, 960);
 }
 
 function numeroDe(area) {

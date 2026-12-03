@@ -1,5 +1,5 @@
 import { cargar, cfg, corte, ponerCorte, suscribir, sincronizar, tienda } from './datos.js';
-import { aplicarTema, aplicarPanel, logo } from './tema.js';
+import { aplicarPanel, logo } from './tema.js';
 import { icono } from './iconos.js';
 import { $, esc, aviso, pedirPin, delegar } from './util.js';
 import { RESTAURANTES } from './restaurantes.js';
@@ -39,9 +39,8 @@ function leerRuta() {
 
 export function ir(h) { location.hash = h; }
 
-const MARCA = new Set(['cliente']);
 function temaDeVista(v) {
-  if (MARCA.has(v)) aplicarTema(cfg()); else aplicarPanel(cfg(), document.documentElement, v);
+  aplicarPanel(cfg(), document.documentElement, v);
 }
 
 export function pinOk(rid, rol) {

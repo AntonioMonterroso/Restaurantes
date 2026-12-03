@@ -53,10 +53,21 @@ export function aplicarTema(c, el = document.documentElement) {
   if (meta && el === document.documentElement) meta.content = c.paleta.fondo;
 }
 
+export function tonoDe(hex) {
+  const [r, g, b] = rgb(hex).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+  const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+  const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+  const A = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s;
+  const B = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s;
+  return Math.round((Math.atan2(B, A) * 180 / Math.PI + 360) % 360);
+}
+
 export const AREA = { inicio: 35, portal: 35, caja: 245, cocina: 25, duenio: 285, equipo: 155, presentar: 245 };
 
 export function aplicarPanel(c, el = document.documentElement, vista = 'portal') {
-  const h = AREA[vista] ?? 35;
+  const deCliente = vista === 'cliente' && c;
+  const h = deCliente ? tonoDe(c.paleta.acento) : AREA[vista] ?? 35;
   const marca = c ? (luminancia(c.paleta.acento) > 0.5 ? c.paleta.texto : c.paleta.acento) : '#2B3440';
   const v = {
     '--h': String(h),
@@ -68,6 +79,10 @@ export function aplicarPanel(c, el = document.documentElement, vista = 'portal')
     '--f-titulo': '"Hanken Grotesk", "Segoe UI", sans-serif', '--f-texto': '"Hanken Grotesk", "Segoe UI", sans-serif',
     '--sombra': `0 1px 2px oklch(30% .03 ${h} / .05), 0 10px 28px -12px oklch(30% .04 ${h} / .16)`, 'color-scheme': 'light',
   };
+  if (deCliente) {
+    v['--acento'] = c.paleta.acento;
+    v['--sobre-acento'] = contraste(c.paleta.acento, '#ffffff') >= 3.2 ? '#ffffff' : '#16181D';
+  }
   Object.entries(v).forEach(([k, val]) => el.style.setProperty(k, val));
   el.dataset.carta = '';
   el.dataset.oscuro = '0';

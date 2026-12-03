@@ -1,11 +1,13 @@
 import { tienda, cfg, productos, disponible, porciones, alergenosDe, cambiar, suscribir, pedidoDeMesa, mesa, nuevoItem, siguienteNumero, descontarPorciones, totalItem, totalPedido, saldoPedido, corte } from '../datos.js';
 import { ALERGENOS } from '../restaurantes.js';
-import { logo } from '../tema.js';
+import { logo, tonoDe } from '../tema.js';
+import { objeto, avatar } from '../../../js/dibujos.js';
 import { esc, Q, num2, aviso, uid, delegar, ventana, hora } from '../util.js';
 import { icono } from '../iconos.js';
 import { elegirOpciones, ventanaCobro, ventanaEncuesta, ventanaPuntos, chipsAlergenos } from './comun.js';
 
 const ESTADOS = { espera: 'En espera', nuevo: 'Recibido en cocina', preparando: 'Preparando', listo: 'Listo', servido: 'Servido', anulado: 'Anulado' };
+const quieto = matchMedia('(prefers-reduced-motion: reduce)');
 const ZONAS = [['Recoger en el local', 0], ['Zona 1 de Mixco', 15], ['Zona 4 de Mixco', 20], ['Ciudad, zonas 7 y 11', 30]];
 
 export default function montar(raiz, ruta) {
@@ -17,6 +19,16 @@ export default function montar(raiz, ruta) {
   const leerSes = () => { try { return JSON.parse(sessionStorage.getItem(clave)) || { carrito: [], mios: [], alergias: [] }; } catch (e) { return { carrito: [], mios: [], alergias: [] }; } };
   let ses = leerSes();
   const guardarSes = () => { try { sessionStorage.setItem(clave, JSON.stringify(ses)); } catch (e) {} };
+  let saltar = false;
+  let totalAntes = null;
+  let catActiva = null;
+  let mirador = null;
+  const tono = () => tonoDe(cfg().paleta.acento);
+  const cabeza = (c, sub, der = '') => `<header class="cli-cab">
+      <div class="cli-cab-txt">${logo(c, 52)}<div><h1>${esc(c.nombre)}</h1><small>${esc(sub)}</small></div></div>
+      <span class="cli-dib">${objeto(esReserva ? 'mesa' : esLlevar ? 'cocina' : 'mesa', tono())}</span>
+      ${der}
+    </header>`;
 
   const pintar = () => {
     const c = cfg();
@@ -31,28 +43,62 @@ export default function montar(raiz, ruta) {
     const totCarr = ses.carrito.reduce((t, i) => t + totalItem(i), 0);
     const ocultos = prods.filter((p) => !disponible(p)).length;
     raiz.innerHTML = `<div class="cel-cli">
-      <header class="cli-cab">${logo(c, 46)}<div><h1>${esc(c.nombre)}</h1><small>${esc(c.eslogan)}</small></div>
-        <div class="cli-mesa">${esLlevar ? '<b>Para llevar</b>o a domicilio' : `<b>${esc(m?.nombre || '')}</b>${ped ? 'Cuenta abierta' : 'Bienvenidos'}`}</div></header>
+      ${cabeza(c, c.eslogan, `<div class="cli-mesa">${icono(esLlevar ? 'moto' : 'cubiertos', 16)}<span>${esLlevar ? '<b>Para llevar</b> o a domicilio' : `<b>${esc(m?.nombre || '')}</b> · ${ped ? 'cuenta abierta' : 'bienvenidos'}`}</span></div>`)}
       ${corte() !== 'ok' ? `<div class="cli-avisos"><span class="insignia insignia-alerta">${icono('alerta', 14)} El local está sin internet: su pedido llega igual a cocina.</span></div>` : ''}
       <details class="cli-aler" ${ses.alergias.length ? 'open' : ''}><summary>${icono('alerta', 16)} ¿Tiene alguna alergia? ${ses.alergias.length ? `<span class="insignia insignia-peligro">${ses.alergias.length}</span>` : ''}</summary>
         <div class="fila">${Object.entries(ALERGENOS).map(([k, n]) => `<button class="chip" aria-pressed="${ses.alergias.includes(k)}" data-a="alergia" data-k="${k}" title="Marca los platillos que tienen ${n}">${n}</button>`).join('')}</div>
         <p class="nota" style="margin-top:8px">Marcamos los platillos que la tienen y avisamos a cocina con una banda roja.</p>
       </details>
       ${(ped || mios.length) ? estadoHTML(ped ? [ped] : mios) : ''}
-      <nav class="cli-tabs" aria-label="Categorías">${cats.map((k) => `<a class="chip" href="#" data-a="ir" data-k="${k.id}" title="Baja a ${esc(k.nombre)}">${esc(k.nombre)}</a>`).join('')}</nav>
-      ${cats.map((k) => `<section class="cli-sec" id="cat-${k.id}"><h2>${esc(k.nombre)}</h2><div class="lista-platos">
+      <nav class="cli-tabs" aria-label="Categorías">${cats.map((k) => `<a class="chip ${catActiva === k.id ? 'activo' : ''}" href="#" data-a="ir" data-k="${k.id}" title="Baja a ${esc(k.nombre)}">${esc(k.nombre)}</a>`).join('')}</nav>
+      ${cats.map((k, n) => `<section class="cli-sec" id="cat-${k.id}" data-cat="${k.id}"><div class="cli-sec-cab"><span class="n num">${String(n + 1).padStart(2, '0')}</span><h2>${esc(k.nombre)}</h2></div><div class="lista-platos">
         ${prods.filter((p) => p.categoria === k.id && disponible(p)).map((p) => platoHTML(p, k)).join('')}
       </div></section>`).join('')}
       ${ocultos ? `<p class="nota" style="padding:16px;text-align:center">${ocultos} platillo${ocultos === 1 ? '' : 's'} agotado${ocultos === 1 ? '' : 's'} hoy: no se muestra${ocultos === 1 ? '' : 'n'} para que nadie lo pida.</p>` : ''}
       <div class="barra-pedido">
-        ${nCarr ? `<button class="btn btn-primario btn-grande" data-a="carrito" title="Revise su pedido antes de mandarlo"><span>Ver mi pedido · ${nCarr}</span><span class="num">${Q(totCarr)}</span></button>` : ''}
+        ${nCarr ? `<button class="btn btn-primario btn-grande btn-carrito ${saltar && !quieto.matches ? 'salta' : ''}" data-a="carrito" title="Revise su pedido antes de mandarlo"><span class="carr-n"><i>${nCarr}</i> Ver mi pedido</span><span class="num" data-tot>${Q(totCarr)}</span></button>` : ''}
         ${ped && !nCarr ? `<div class="cli-acciones">
           <button class="btn" data-a="mesero" title="Avisa al mesero que lo necesitan">${icono('campana', 18)} Llamar mesero</button>
           <button class="btn btn-primario" data-a="pagar" title="Paga desde su celular: todo, por platillo o en partes">${icono('tarjeta', 18)} Pagar ${Q(saldoPedido(ped))}</button>
         </div>` : ''}
       </div>
     </div>`;
+    saltar = false;
+    const t = raiz.querySelector('[data-tot]');
+    if (t && totalAntes !== null && totalAntes !== totCarr && !quieto.matches) contarTotal(t, totalAntes, totCarr);
+    totalAntes = nCarr ? totCarr : 0;
+    mirarCategorias();
   };
+
+  function contarTotal(el, a, b) {
+    const t0 = performance.now();
+    const paso = (ahora) => {
+      if (!el.isConnected) return;
+      const k = Math.min(1, (ahora - t0) / 420);
+      el.textContent = Q(a + (b - a) * (1 - (1 - k) ** 3));
+      if (k < 1) requestAnimationFrame(paso);
+    };
+    requestAnimationFrame(paso);
+    setTimeout(() => { if (el.isConnected) el.textContent = Q(b); }, 460);
+  }
+
+  function mirarCategorias() {
+    mirador?.disconnect();
+    if (!('IntersectionObserver' in window)) return;
+    mirador = new IntersectionObserver((ents) => {
+      const vis = ents.filter((x) => x.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+      if (!vis) return;
+      const id = vis.target.dataset.cat;
+      if (id === catActiva) return;
+      catActiva = id;
+      raiz.querySelectorAll('.cli-tabs .chip').forEach((ch) => {
+        const on = ch.dataset.k === id;
+        ch.classList.toggle('activo', on);
+        if (on) { const nav = ch.parentElement; nav.scrollTo({ left: ch.offsetLeft - nav.clientWidth / 2 + ch.clientWidth / 2, behavior: quieto.matches ? 'auto' : 'smooth' }); }
+      });
+    }, { rootMargin: '-90px 0px -55% 0px' });
+    raiz.querySelectorAll('.cli-sec').forEach((x) => mirador.observe(x));
+  }
 
   function platoHTML(p, k) {
     const al = alergenosDe(p);
@@ -63,29 +109,48 @@ export default function montar(raiz, ruta) {
       <span><h3>${esc(p.nombre)}</h3><p>${esc(p.descripcion)}</p>
       <span class="marcas">${p.etiqueta ? `<span class="insignia insignia-acento">${esc(p.etiqueta)}</span>` : ''}${quedan !== null && quedan <= 5 ? `<span class="insignia insignia-alerta">Quedan ${quedan}</span>` : ''}${choca.length ? `<span class="insignia insignia-peligro">${icono('alerta', 12)} Tiene ${choca.map((a) => ALERGENOS[a]).join(', ')}</span>` : ''}</span>
       <div class="precio">${Q(p.precio)}</div></span>
-      <span class="mas" aria-hidden="true">${icono('plus', 18)}</span>
+      <span class="mas" aria-hidden="true">${icono('plus', 20)}</span>
     </button>`;
+  }
+
+  function etapa(peds, items) {
+    const dom = esLlevar && peds[0].domicilio;
+    const pasos = esLlevar ? (dom ? ['Recibido', 'En cocina', 'Listo', 'En camino'] : ['Recibido', 'En cocina', 'Listo para recoger']) : ['Recibido', 'En cocina', 'Listo', 'En su mesa'];
+    const est = items.map((i) => i.estado);
+    let n = 0;
+    if (!esLlevar && est.every((x) => x === 'servido')) n = 3;
+    else if (est.every((x) => x === 'listo' || x === 'servido')) n = dom && peds[0].domicilio.repartidor ? 3 : 2;
+    else if (est.some((x) => x === 'preparando' || x === 'listo' || x === 'servido')) n = 1;
+    return { pasos, n };
   }
 
   function estadoHTML(peds) {
     const items = peds.flatMap((p) => p.items.filter((i) => i.estado !== 'anulado').map((i) => ({ ...i, numero: p.numero, nombreP: p.nombre })));
     if (!items.length) return '';
-    const listos = items.filter((i) => i.estado === 'listo').length;
-    return `<section class="estado-pedido tarjeta" aria-live="polite">
-      <div class="entre"><h3>${esLlevar ? `Su pedido #${peds[0].numero}` : 'Su cuenta'}</h3>${esLlevar && listos && listos === items.length ? '<span class="insignia insignia-ok">¡Listo para recoger!</span>' : `<span class="num" style="font-weight:700">${Q(peds.reduce((t, p) => t + totalPedido(p), 0))}</span>`}</div>
-      <div style="margin-top:6px">${items.map((i) => `<div class="paso-linea est-${i.estado}"><span class="punto"></span><span style="flex:1">${i.cant} × ${esc(i.nombre)}</span><span class="chico suave">${i.pagado ? 'Pagado' : ESTADOS[i.estado]}</span></div>`).join('')}</div>
-      ${esLlevar && peds[0].domicilio ? `<p class="nota" style="margin-top:8px">${icono('moto', 14)} A domicilio: ${esc(peds[0].domicilio.zona)} · el repartidor sale cuando esté listo.</p>` : ''}
+    const { pasos, n } = etapa(peds, items);
+    const dom = esLlevar && peds[0].domicilio;
+    const mesero = !esLlevar ? tienda.base.equipo.find((x) => x.id === peds[0].mesero) || tienda.base.equipo.find((x) => x.mesero) : null;
+    const quien = dom ? (dom.repartidor ? [avatar('reparto', 44), `Lo lleva ${esc(dom.repartidor)}`, `${esc(dom.zona)} · sale en cuanto esté listo`] : [avatar('cocina', 44), 'Cocina ya lo tiene', `A domicilio: ${esc(dom.zona)}`])
+      : esLlevar ? [avatar('cocina', 44), 'Cocina ya lo tiene', 'Le avisamos por WhatsApp al estar listo'] : [avatar('mesero', 44), mesero ? `Le atiende ${esc(mesero.nombre.split(' ')[0])}` : 'Su mesero', 'Toque «Llamar mesero» si necesita algo'];
+    return `<section class="estado-pedido" aria-live="polite">
+      <div class="seg-cab"><div><small>${esLlevar ? `Pedido #${peds[0].numero}` : 'Su cuenta'}</small><b>${pasos[n]}</b></div><span class="num seg-tot">${Q(peds.reduce((t, p) => t + totalPedido(p), 0))}</span></div>
+      <ol class="seguimiento" style="--pasos:${pasos.length};--n:${n}">${pasos.map((x, i) => `<li class="${i < n ? 'ya' : i === n ? 'hoy' : ''}"><i>${i < n ? icono('check', 14) : i + 1}</i><span>${x}</span></li>`).join('')}</ol>
+      <div class="seg-quien">${quien[0]}<div><b>${quien[1]}</b><small>${quien[2]}</small></div></div>
+      <details class="seg-items"><summary>${items.length} platillo${items.length === 1 ? '' : 's'} · ver detalle</summary>${items.map((i) => `<div class="paso-linea est-${i.estado}"><span class="punto"></span><span style="flex:1">${i.cant} × ${esc(i.nombre)}</span><span class="chico suave">${i.pagado ? 'Pagado' : ESTADOS[i.estado]}</span></div>`).join('')}</details>
     </section>`;
   }
 
   function pintarReserva(raiz, c) {
     const hoy = new Date();
     const dias = Array.from({ length: 6 }, (_, i) => { const d = new Date(hoy); d.setDate(d.getDate() + i); return d; });
-    raiz.innerHTML = `<div class="cel-cli"><header class="cli-cab">${logo(c, 46)}<div><h1>${esc(c.nombre)}</h1><small>Reservar una mesa</small></div></header>
-      <form class="pila" style="padding:16px" data-res>
+    raiz.innerHTML = `<div class="cel-cli">${cabeza(c, 'Reservar una mesa')}
+      <form class="pila cli-res" data-res>
+        <div class="cli-sec-cab"><span class="n num">01</span><h2>¿Cuándo viene?</h2></div>
         <div class="fila">${dias.map((d, i) => `<label class="chip"><input type="radio" name="dia" value="${i}" ${i === 0 ? 'checked' : ''} hidden>${i === 0 ? 'Hoy' : d.toLocaleDateString('es-GT', { weekday: 'short', day: 'numeric' })}</label>`).join('')}</div>
+        <div class="cli-sec-cab"><span class="n num">02</span><h2>Hora y personas</h2></div>
         <label class="campo"><span>Hora</span><select name="hora">${['12:30', '13:00', '13:30', '19:00', '19:30', '20:00', '20:30', '21:00'].map((h) => `<option>${h}</option>`).join('')}</select></label>
         <label class="campo"><span>Personas</span><select name="pers">${[2, 3, 4, 5, 6, 8, 10, 12].map((n) => `<option>${n}</option>`).join('')}</select></label>
+        <div class="cli-sec-cab"><span class="n num">03</span><h2>Sus datos</h2></div>
         <label class="campo"><span>Nombre</span><input name="nombre" required></label>
         <label class="campo"><span>WhatsApp</span><input name="tel" inputmode="tel" required></label>
         <label class="campo"><span>¿Algo especial?</span><input name="nota" placeholder="Aniversario, alergias, silla para bebé…"></label>
@@ -101,7 +166,8 @@ export default function montar(raiz, ruta) {
       const [h, mi] = f.hora.value.split(':');
       d.setHours(+h, +mi, 0, 0);
       cambiar((e2) => { e2.reservas.push({ id: uid('r'), nombre: f.nombre.value, personas: +f.pers.value, mesa: null, ts: d.getTime(), anticipo: 100 * +f.pers.value, estado: 'pagado', tel: f.tel.value, nota: f.nota.value }); });
-      raiz.querySelector('[data-res]').innerHTML = `<div class="alerta-caja ok"><span class="ic">${icono('check', 18)}</span><div><b>Mesa reservada</b><p>${d.toLocaleDateString('es-GT', { weekday: 'long', day: 'numeric', month: 'long' })} a las ${f.hora.value} para ${f.pers.value}. Le llega la confirmación y un recordatorio por WhatsApp el mismo día.</p></div></div>`;
+      raiz.querySelector('[data-res]').innerHTML = `<div class="cli-listo"><span class="cli-listo-dib">${objeto('mesa', tono())}</span><span class="insignia insignia-ok">${icono('check', 14)} Mesa reservada</span><h2>Le esperamos, ${esc(f.nombre.value.split(' ')[0])}</h2><p>${d.toLocaleDateString('es-GT', { weekday: 'long', day: 'numeric', month: 'long' })} a las ${f.hora.value} para ${f.pers.value}. Le llega la confirmación y un recordatorio por WhatsApp el mismo día.</p></div>`;
+      window.scrollTo({ top: 0, behavior: quieto.matches ? 'auto' : 'smooth' });
     });
   }
 
@@ -135,8 +201,19 @@ export default function montar(raiz, ruta) {
     if (esLlevar) ses.mios.push(nuevo.id);
     ses.carrito = [];
     guardarSes();
-    aviso(`Pedido enviado a ${c.estaciones.map((s) => s.nombre.toLowerCase()).join(' y ')}.`);
     pintar();
+    confirmarEnvio(c, nuevo);
+  }
+
+  function confirmarEnvio(c, p) {
+    const v = ventana({
+      titulo: 'Pedido enviado', ancho: 'sm',
+      cuerpo: `<div class="cli-listo en-ventana"><span class="cli-listo-dib">${objeto('cocina', tono())}</span><span class="insignia insignia-ok">${icono('check', 14)} ${esLlevar ? `Pedido #${p.numero}` : 'Llegó a cocina'}</span><h2>Ya lo están preparando</h2><p>Lo recibió ${esc(c.estaciones.map((s) => s.nombre.toLowerCase()).join(' y '))}. Aquí mismo ve cómo va, paso por paso.</p><button type="button" class="btn btn-primario btn-grande" data-ver title="Cierra este aviso y le muestra el avance de su pedido">Ver cómo va</button></div>`,
+    });
+    v.el.querySelector('[data-ver]').addEventListener('click', () => {
+      v.cerrar();
+      setTimeout(() => raiz.querySelector('.estado-pedido')?.scrollIntoView({ behavior: quieto.matches ? 'auto' : 'smooth', block: 'center' }), 200);
+    });
   }
 
   function pedirDatosLlevar() {
@@ -169,7 +246,7 @@ export default function montar(raiz, ruta) {
           <span class="contador"><button class="btn-icono" data-k="${k}" data-d="-1" aria-label="Uno menos" title="Quita uno">${icono('minus', 16)}</button><b>${i.cant}</b><button class="btn-icono" data-k="${k}" data-d="1" aria-label="Uno más" title="Agrega uno">${icono('plus', 16)}</button></span></div>`).join('')}
         ${ses.alergias.length ? `<div class="alergia-banda">${icono('alerta', 16)} Cocina verá su alergia a ${ses.alergias.map((a) => ALERGENOS[a]).join(', ')}.</div>` : ''}
         <button class="btn btn-primario btn-grande" data-enviar title="Manda el pedido a cocina">${esLlevar ? 'Continuar' : 'Enviar a cocina'} · ${Q(tot)}</button>
-      </div>` : '<p class="vacio">Su pedido está vacío.</p>';
+      </div>` : `<div class="vacio"><span class="vacio-dib">${objeto('mesa', tono())}</span><b>Su pedido está vacío</b><span>Toque cualquier platillo de la carta para agregarlo.</span></div>`;
     };
     p();
     v.cuerpo.addEventListener('click', (e) => {
@@ -188,7 +265,7 @@ export default function montar(raiz, ruta) {
   pintar();
   const quitar = suscribir(() => pintar());
   const quitarDel = delegar(raiz, {
-    ir: (b) => document.getElementById('cat-' + b.dataset.k)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }),
+    ir: (b) => document.getElementById('cat-' + b.dataset.k)?.scrollIntoView({ behavior: quieto.matches ? 'auto' : 'smooth' }),
     alergia: (b) => {
       const k = b.dataset.k;
       ses.alergias = ses.alergias.includes(k) ? ses.alergias.filter((x) => x !== k) : [...ses.alergias, k];
@@ -201,6 +278,7 @@ export default function montar(raiz, ruta) {
       if (!r) return;
       ses.carrito.push({ prod: p.id, nombre: p.nombre, precio: p.precio, cant: r.cant, ops: r.ops, nota: r.nota });
       guardarSes();
+      saltar = true;
       pintar();
     },
     carrito: verCarrito,
@@ -230,5 +308,5 @@ export default function montar(raiz, ruta) {
     });
   }
 
-  return () => { quitar(); quitarDel(); };
+  return () => { quitar(); quitarDel(); mirador?.disconnect(); };
 }
