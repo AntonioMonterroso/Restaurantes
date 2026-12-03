@@ -4,6 +4,9 @@ import { barraPersonal } from '../app.js';
 import { esc, Q, aviso, uid, delegar, hora, hace, ventana } from '../util.js';
 import { icono } from '../iconos.js';
 import { ventanaReceta } from './comun.js';
+import { avatar } from '../../../js/dibujos.js';
+
+const rolDe = (p) => /due/i.test(p) ? 'duenio' : /gerent|admin/i.test(p) ? 'gerente' : /coci|chef|parrill|pastel|brasa|comal/i.test(p) ? 'cocina' : /caj/i.test(p) ? 'caja' : /repart|moto/i.test(p) ? 'reparto' : /conta/i.test(p) ? 'contador' : 'mesero';
 
 const LISTAS = {
   apertura: { nombre: 'Apertura', items: [['luces', 'Luces, extractor y música'], ['gas', 'Revisar gas y pilotos'], ['temperaturas', 'Anotar temperaturas de refrigeradores'], ['caja', 'Fondo de caja contado (Q 500.00)'], ['mesas', 'Mesas limpias y con su QR'], ['agotados', 'Marcar lo que no hay hoy']] },
@@ -23,6 +26,7 @@ export default function montar(raiz, ruta) {
     ${barraPersonal(rid, 'equipo')}
     <div class="pagina">
       <div class="titulo-pag"><div><h1>Equipo</h1><p>Lo que se hace todos los días, a la vista, con hora y responsable. Y lo necesario para que alguien nuevo aprenda rápido.</p></div></div>
+      <section class="equipo-hoy" aria-label="Quién trabaja hoy">${tienda.base.equipo.map((m) => `<div class="persona">${avatar(rolDe(m.puesto), 56)}<span><b>${esc(m.nombre)}</b><small>${esc(m.puesto)}</small></span></div>`).join('')}</section>
       <div class="dos">
         <section class="bloque">
           <h2>Listas del día</h2>

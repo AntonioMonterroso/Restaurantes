@@ -23,7 +23,7 @@ export default function montar(raiz, ruta) {
     const olvido = c.servicio.olvidoMin;
     const cerradosHoy = tienda.e.pedidos.filter((p) => p.estado === 'cerrado' && p.cerrado >= inicioDia());
     raiz.innerHTML = `${tienda.e.practica ? '<div class="banda-practica">MODO PRÁCTICA · lo que haga aquí no cuenta en ventas ni en inventario</div>' : ''}
-    ${barraPersonal(rid, 'caja', `<button class="btn btn-primario btn-chico" data-a="nuevo" title="Toma un pedido nuevo para una mesa o para llevar">${icono('plus', 16)} Nuevo pedido</button>`)}
+    ${barraPersonal(rid, 'caja', `<button class="btn btn-primario btn-chico" data-a="nuevo" aria-label="Nuevo pedido" title="Toma un pedido nuevo para una mesa o para llevar">${icono('plus', 16)} <span class="txt-btn">Nuevo pedido</span></button>`)}
     <div class="pagina">
       <div class="en-simple">${icono('info', 18)}<span><b>En simple:</b> toque una mesa para ver su cuenta, agregar, cobrar o dividir. Las mesas con borde rojo llevan ${olvido} minutos o más sin que nadie las atienda.</span></div>
       <div class="caja-grid">

@@ -37,6 +37,7 @@ export default function montar(raiz, ruta) {
     pintados.add(clave);
     return `<article class="ticket ${color} ${estado === 'espera' ? 'espera' : ''} ${recien && primera === false ? 'recien' : ''}">
       <div class="ticket-cab"><span><b>${esc(quien)}</b> ${CANAL[g.p.canal] ? `<span class="insignia">${CANAL[g.p.canal]}</span>` : ''} ${tiempo ? `<span class="insignia">${tiempo}</span>` : ''}</span><span class="tiempo-k">${icono('reloj', 14)}${min} min</span></div>
+      ${estado === 'nuevo' || estado === 'preparando' ? `<i class="t-barra" style="--p:${Math.min(1, min / ro).toFixed(3)}" title="${min} de ${ro} minutos antes de ponerse en rojo"></i>` : ''}
       ${alerg.length ? `<div class="alergia-banda" style="border-radius:0">${icono('alerta', 16)} ALERGIA: ${alerg.map((a) => ALERGENOS[a].toUpperCase()).join(', ')}</div>` : ''}
       <ul>${g.its.map((i) => `<li><span class="q">${i.cant}</span>${esc(i.nombre)}
         ${i.ops?.length ? `<small>${i.ops.map((o) => esc(o.nombre)).join(' · ')}</small>` : ''}

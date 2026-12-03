@@ -34,8 +34,8 @@ export function varsTema(c) {
   const sobreAcento = contraste(p.acento, '#ffffff') >= 3.2 ? '#ffffff' : '#17130f';
   const sobreAcento2 = contraste(p.acento2, '#ffffff') >= 3.2 ? '#ffffff' : '#17130f';
   return {
-    '--fondo': p.fondo, '--sup': p.superficie, '--tinta': p.texto, '--acento': p.acento, '--acento2': p.acento2,
-    '--sobre-acento': sobreAcento, '--sobre-acento2': sobreAcento2,
+    '--fondo': p.fondo, '--sup': p.superficie, '--tinta': p.texto, '--acento': p.acento, '--acento2': p.acento2, '--marca': p.acento,
+    '--sobre-acento': sobreAcento, '--sobre-acento2': sobreAcento2, '--sobre-marca': sobreAcento,
     '--radio': `${c.tema.radio}px`, '--radio-s': `${Math.max(3, Math.round(c.tema.radio * 0.6))}px`,
     '--f-titulo': `"${l.titulo}", Georgia, serif`, '--f-texto': `"${l.texto}", system-ui, sans-serif`,
     '--sombra': oscuro ? '0 1px 0 rgba(255,255,255,.04), 0 12px 30px rgba(0,0,0,.45)' : '0 1px 2px rgba(40,25,10,.06), 0 10px 28px rgba(40,25,10,.08)',
@@ -53,20 +53,26 @@ export function aplicarTema(c, el = document.documentElement) {
   if (meta && el === document.documentElement) meta.content = c.paleta.fondo;
 }
 
-export function aplicarPanel(c, el = document.documentElement) {
-  const p = c.paleta;
-  const acento = luminancia(p.acento) > 0.5 ? p.texto : p.acento;
+export const AREA = { inicio: 35, portal: 35, caja: 245, cocina: 25, duenio: 285, equipo: 155, presentar: 245 };
+
+export function aplicarPanel(c, el = document.documentElement, vista = 'portal') {
+  const h = AREA[vista] ?? 35;
+  const marca = c ? (luminancia(c.paleta.acento) > 0.5 ? c.paleta.texto : c.paleta.acento) : '#2B3440';
   const v = {
-    '--fondo': '#F5F5F3', '--sup': '#FFFFFF', '--tinta': '#16181D', '--acento': acento, '--acento2': p.acento2,
-    '--sobre-acento': contraste(acento, '#ffffff') >= 3.2 ? '#ffffff' : '#16181D', '--sobre-acento2': contraste(p.acento2, '#ffffff') >= 3.2 ? '#ffffff' : '#16181D',
-    '--radio': '10px', '--radio-s': '8px',
-    '--f-titulo': '"Figtree", system-ui, sans-serif', '--f-texto': '"Figtree", system-ui, sans-serif',
-    '--sombra': '0 1px 2px rgba(16,24,40,.05)', 'color-scheme': 'light',
+    '--h': String(h),
+    '--fondo': `oklch(98.6% .007 ${h})`, '--sup': '#FFFFFF', '--tinta': 'oklch(25% .02 250)',
+    '--acento': `oklch(45% .1 ${h})`, '--acento2': `oklch(56% .1 ${(h + 50) % 360})`,
+    '--sobre-acento': '#ffffff', '--sobre-acento2': '#ffffff',
+    '--marca': marca, '--sobre-marca': contraste(marca, '#ffffff') >= 3.2 ? '#ffffff' : '#16181D',
+    '--radio': '20px', '--radio-s': '14px',
+    '--f-titulo': '"Hanken Grotesk", "Segoe UI", sans-serif', '--f-texto': '"Hanken Grotesk", "Segoe UI", sans-serif',
+    '--sombra': `0 1px 2px oklch(30% .03 ${h} / .05), 0 10px 28px -12px oklch(30% .04 ${h} / .16)`, 'color-scheme': 'light',
   };
   Object.entries(v).forEach(([k, val]) => el.style.setProperty(k, val));
   el.dataset.carta = '';
   el.dataset.oscuro = '0';
   el.dataset.panel = '1';
+  el.dataset.area = vista;
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta && el === document.documentElement) meta.content = '#FFFFFF';
 }

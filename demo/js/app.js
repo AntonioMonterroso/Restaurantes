@@ -3,6 +3,8 @@ import { aplicarTema, aplicarPanel, logo } from './tema.js';
 import { icono } from './iconos.js';
 import { $, esc, aviso, pedirPin, delegar } from './util.js';
 import { RESTAURANTES } from './restaurantes.js';
+import { entrada } from './vida.js';
+import { pintarRecorrido, botonRecorrido } from './recorrido.js';
 
 export const EMBED = new URLSearchParams(location.search).has('embed');
 if (EMBED) document.documentElement.classList.add('embed');
@@ -37,9 +39,9 @@ function leerRuta() {
 
 export function ir(h) { location.hash = h; }
 
-const MARCA = new Set(['cliente', 'portal']);
+const MARCA = new Set(['cliente']);
 function temaDeVista(v) {
-  if (MARCA.has(v)) aplicarTema(cfg()); else aplicarPanel(cfg());
+  if (MARCA.has(v)) aplicarTema(cfg()); else aplicarPanel(cfg(), document.documentElement, v);
 }
 
 export function pinOk(rid, rol) {
@@ -64,8 +66,7 @@ async function render() {
     document.title = `${cfg().nombre} · Studio Monterroso Restaurantes`;
   } else {
     document.documentElement.removeAttribute('style');
-    document.documentElement.dataset.carta = '';
-    document.documentElement.dataset.panel = '0';
+    aplicarPanel(null, document.documentElement, 'inicio');
     document.title = 'Demo · Studio Monterroso Restaurantes';
   }
   if (r.rid && PINES[r.vista] && !pinOk(r.rid, r.vista)) {
@@ -81,9 +82,11 @@ async function render() {
   const mod = await VISTAS[r.vista]();
   if (ruta !== r) return;
   raiz.innerHTML = '';
+  entrada();
   limpiar = mod.default(raiz, r) || null;
   pintarBanda();
   window.scrollTo(0, 0);
+  pintarRecorrido();
 }
 
 export function barraPersonal(rid, activa, extra = '') {
@@ -95,7 +98,7 @@ export function barraPersonal(rid, activa, extra = '') {
       ${roles.map((x) => `<a href="#/r/${rid}/${x}" class="${x === activa ? 'activo' : ''}" title="Abre la pantalla de ${NOMBRES[x]}" ${x === activa ? 'aria-current="page"' : ''}>${icono({ caja: 'recibo', cocina: 'chef', duenio: 'grafica', equipo: 'personas' }[x], 18)}<span>${NOMBRES[x]}</span></a>`).join('')}
       <a href="#/r/${rid}/cliente/${tienda.base.mesas[2].id}" title="Abre la carta como la ve el cliente en el celular">${icono('qr', 18)}<span>Cliente</span></a>
     </nav>
-    <div class="barra-der">${extra}${botonCorte()}</div>
+    <div class="barra-der">${extra}${EMBED ? '' : botonRecorrido()}${botonCorte()}</div>
   </header>`;
 }
 
